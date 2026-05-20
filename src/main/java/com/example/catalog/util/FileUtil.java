@@ -1,4 +1,4 @@
-package com.example.ainative.util;
+package com.example.catalog.util;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

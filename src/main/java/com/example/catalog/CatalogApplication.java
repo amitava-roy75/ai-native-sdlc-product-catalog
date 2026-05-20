@@ -1,4 +1,4 @@
-package com.example.ainative;
+package com.example.catalog;
 
 import org.springframework.boot.SpringApplication;
 

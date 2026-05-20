@@ -1,0 +1,58 @@
+flowchart TD
+    APIGateway["API Gateway"] --> ProductService["Product Service"]
+    APIGateway --> SearchService["Search Service"]
+    APIGateway --> InventoryService["Inventory Service"]
+    APIGateway --> ApprovalWorkflow["Approval Workflow"]
+    ProductService --> ProductRepository["Product Repository"]
+    SearchService --> SearchRepository["Search Repository"]
+    SearchService --> PostgreSQLSearchProvider["PostgreSQL Search Provider"]
+    SearchService --> OpenSearchProvider["OpenSearch Provider"]
+    InventoryService --> InventoryRepository["Inventory Repository"]
+    ApprovalWorkflow --> ApprovalRepository["Approval Repository"]
+    ProductRepository --> PostgreSQL["PostgreSQL"]
+    SearchRepository --> PostgreSQL
+    PostgreSQLSearchProvider --> PostgreSQL
+    OpenSearchProvider --> OpenSearch["OpenSearch"]
+    PostgreSQL --> Monitoring["Monitoring"]
+    OpenSearch --> Monitoring
+    ApprovalWorkflow --> AuditLogs["Audit Logs"]
+
+flowchart TD
+    Docker["Docker"] --> KubernetesEKS["Kubernetes/EKS"]
+    KubernetesEKS --> ProductService
+    KubernetesEKS --> SearchService
+    KubernetesEKS --> InventoryService
+    KubernetesEKS --> ApprovalWorkflow
+    KubernetesEKS --> PostgreSQL
+    KubernetesEKS --> OpenSearch
+    CI_CD["CI/CD Pipeline"] --> Docker
+    Monitoring --> KubernetesEKS
+
+flowchart TD
+    SearchService --> SearchRepository
+    SearchRepository --> PostgreSQLSearchProvider
+    SearchRepository --> OpenSearchProvider
+    PostgreSQLSearchProvider --> PostgreSQL
+    OpenSearchProvider --> OpenSearch
+
+sequenceDiagram
+    participant Client
+    participant APIGateway as "API Gateway"
+    participant ProductService as "Product Service"
+    participant SearchService as "Search Service"
+    participant SearchRepository as "Search Repository"
+    participant PostgreSQLSearchProvider as "PostgreSQL Search Provider"
+    participant OpenSearchProvider as "OpenSearch Provider"
+    participant PostgreSQL as "PostgreSQL"
+    participant OpenSearch as "OpenSearch"
+
+    Client->>+APIGateway: GET /api/products/search
+    APIGateway->>+SearchService: Route request
+    SearchService->>+SearchRepository: Search for products
+    SearchRepository->>+PostgreSQLSearchProvider: Search in PostgreSQL
+    PostgreSQLSearchProvider->>+PostgreSQL: Execute query
+    PostgreSQL-->>-PostgreSQLSearchProvider: Return results
+    PostgreSQLSearchProvider-->>-SearchRepository: Return results
+    SearchRepository-->>-SearchService: Return results
+    SearchService-->>-APIGateway: Return results
+    APIGateway-->>-Client: Return results
